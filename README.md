@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://repliz.com/referral/ud7QqU" title="Repliz">
-    <img src="https://repliz.com/logo.png" alt="Repliz" height="44" valign="middle" />
-  </a>
-  &nbsp;&nbsp;+&nbsp;&nbsp;
-  <a href="https://workers.cloudflare.com" title="Cloudflare Workers">
-    <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" height="44" valign="middle" />
-  </a>
+  <a href="https://repliz.com/referral/ud7QqU" title="Repliz"><img src="https://repliz.com/logo.png" alt="Repliz" height="44" valign="middle" /></a>&nbsp;&nbsp;&nbsp;<a href="https://workers.cloudflare.com" title="Cloudflare Workers"><img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" height="44" valign="middle" /></a>
+</p>
+
+<p align="center">
+  <a href="https://repliz.com/referral/ud7QqU"><img src="https://img.shields.io/badge/Repliz-Public_API-18181B?style=for-the-badge" alt="Repliz" /></a>
+  <a href="https://workers.cloudflare.com"><img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers" /></a>
+  <a href="https://gemini.google.com"><img src="https://img.shields.io/badge/Gemini_Web-MCP_Ready-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini Web" /></a>
 </p>
 
 # Repliz MCP for Gemini Web
