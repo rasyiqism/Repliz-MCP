@@ -8,15 +8,15 @@
   </a>
 </p>
 
-# Repliz Public API MCP Server (Cloudflare Workers)
+# Repliz MCP for Gemini Web
 
-Server MCP (Model Context Protocol) berbasis **Streamable HTTP** yang berjalan di **Cloudflare Workers** untuk seluruh **186 endpoint Repliz Public API** menggunakan autentikasi API Key publik (`HTTP Basic Auth`), tanpa perlu alur OAuth Login with Repliz.
+Server MCP (Model Context Protocol) berbasis **Streamable HTTP** di **Cloudflare Workers** untuk menghubungkan **Gemini Web** ke seluruh **186 endpoint Repliz Public API** menggunakan API Key publik (`HTTP Basic Auth`), tanpa perlu alur OAuth Login with Repliz.
 
 ## Fitur
-- **Stateless Streamable HTTP** di `/mcp` (siap untuk **Gemini Web**, Claude, Cursor, dll.).
+- **Siap untuk Gemini Web** (terhubung langsung melalui `/` atau `/mcp` dengan skema JSON yang kompatibel penuh dengan validator Gemini).
 - **186 Tools Repliz Public API** yang di-generate otomatis dari `https://api.repliz.com/public-json`.
 - **Autentikasi Repliz via Worker Secrets** (`REPLIZ_ACCESS_KEY` & `REPLIZ_SECRET_KEY`).
-- **Opsional Bearer/Query Token** (`MCP_AUTH_TOKEN`) untuk membatasi akses ke endpoint `/mcp`.
+- **Opsional Bearer/Query Token** (`MCP_AUTH_TOKEN`) untuk membatasi akses ke server MCP.
 
 ## Persiapan & Jalankan Lokal
 1. Belum punya akun Repliz? Daftar melalui link berikut: https://repliz.com/referral/ud7QqU
@@ -24,11 +24,11 @@ Server MCP (Model Context Protocol) berbasis **Streamable HTTP** yang berjalan d
    ```bash
    cp .dev.vars.example .dev.vars
    ```
-2. Jalankan server lokal:
+3. Jalankan server lokal:
    ```bash
    bun run dev
    ```
-3. Cek health endpoint:
+4. Cek health endpoint:
    ```bash
    curl http://localhost:8787/health
    ```
