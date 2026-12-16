@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://repliz.com/referral/ud7QqU" title="Repliz"><img src="https://repliz.com/logo.png" alt="Repliz" height="44" valign="middle" /></a>&nbsp;&nbsp;&nbsp;<a href="https://workers.cloudflare.com" title="Cloudflare Workers"><img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" height="44" valign="middle" /></a>
+  <a href="https://repliz.com/referral/ud7QqU" title="Repliz MCP for Gemini Web"><img src="./assets/logo.svg" alt="Repliz MCP for Gemini Web" height="88" /></a>
 </p>
 
 <p align="center">
