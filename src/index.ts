@@ -5,11 +5,13 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { REPLIZ_TOOLS, type ReplizToolDef } from "./generated/tools.js";
+import { IMAGEKIT_TOOLS, callImageKitTool } from "./imagekit-tools.js";
 import { callReplizApi } from "./repliz-client.js";
 
 const TOOL_MAP = new Map<string, ReplizToolDef>(
   REPLIZ_TOOLS.map((tool) => [tool.name, tool]),
 );
+const IMAGEKIT_TOOL_NAMES = new Set(IMAGEKIT_TOOLS.map((t) => t.name));
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -83,6 +85,7 @@ async function isAuthorized(request: Request, env: Env): Promise<boolean> {
 }
 
 function createMcpServer(env: Env): Server {
+  const hasImageKit = Boolean(env.IMAGEKIT_PRIVATE_KEY?.trim());
   const server = new Server(
     {
       name: "repliz-public-mcp",
@@ -92,19 +95,65 @@ function createMcpServer(env: Env): Server {
       capabilities: {
         tools: {},
       },
+      ...(hasImageKit
+        ? {
+            instructions:
+              "For media hosting (images, MP4 videos, reels, stories, PDFs) without Repliz Storage add-on, always use imagekit_list_files or imagekit_upload_media first to obtain a public URL, then pass that url into repliz_create_schedule or repliz_update_schedule (medias[].url). Avoid repliz_*_storage_* tools unless the user explicitly asks for Repliz Storage.",
+          }
+        : {}),
     },
   );
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: REPLIZ_TOOLS.map((tool) => ({
+  server.setRequestHandler(ListToolsRequestSchema, async () => {
+    const tools = REPLIZ_TOOLS.map((tool) => ({
       name: tool.name,
       description: tool.description,
       inputSchema: tool.inputSchema,
-    })),
-  }));
+    }));
+    if (env.IMAGEKIT_PRIVATE_KEY?.trim()) {
+      for (const ikTool of IMAGEKIT_TOOLS) {
+        tools.push(ikTool);
+      }
+    }
+    return { tools };
+  });
 
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: rawArgs } = request.params;
+    const args = (rawArgs && typeof rawArgs === "object"
+      ? rawArgs
+      : {}) as Record<string, unknown>;
+
+    if (IMAGEKIT_TOOL_NAMES.has(name)) {
+      const privateKey = env.IMAGEKIT_PRIVATE_KEY?.trim();
+      if (!privateKey) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text: "ImageKit not configured: IMAGEKIT_PRIVATE_KEY secret is required.",
+            },
+          ],
+        };
+      }
+      const ikResult = await callImageKitTool(name, args, {
+        privateKey,
+        urlEndpoint: env.IMAGEKIT_URL_ENDPOINT?.trim(),
+      });
+      const text =
+        typeof ikResult.data === "string"
+          ? ikResult.data
+          : JSON.stringify(ikResult.data, null, 2);
+      if (!ikResult.ok) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: `ImageKit API error (${ikResult.status}):\n${text}` }],
+        };
+      }
+      return { content: [{ type: "text", text }] };
+    }
+
     const tool = TOOL_MAP.get(name);
     if (!tool) {
       return {
@@ -126,10 +175,6 @@ function createMcpServer(env: Env): Server {
         ],
       };
     }
-
-    const args = (rawArgs && typeof rawArgs === "object"
-      ? rawArgs
-      : {}) as Record<string, unknown>;
 
     const result = await callReplizApi(tool, args, {
       baseUrl: env.REPLIZ_BASE_URL || "https://api.repliz.com",

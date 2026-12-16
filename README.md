@@ -29,6 +29,7 @@ Dengan menghubungkan **Gemini AI Pro (Web)** ke **Repliz** melalui server MCP in
 ## Fitur
 - **Siap untuk Gemini Web** (terhubung langsung melalui `/` atau `/mcp` dengan skema JSON yang kompatibel penuh dengan validator Gemini).
 - **186 Tools Repliz Public API** yang di-generate otomatis dari `https://api.repliz.com/public-json`.
+- **Opsional 3 Tools ImageKit** (`imagekit_upload_media`, `imagekit_list_files`, `imagekit_delete_file`) untuk hosting gambar, video **MP4**, atau PDF tanpa perlu langganan Repliz Storage add-on (otomatis menyertakan `instructions` MCP agar Gemini memprioritaskan ImageKit).
 - **Autentikasi Repliz via Worker Secrets** (`REPLIZ_ACCESS_KEY` & `REPLIZ_SECRET_KEY`).
 - **Opsional Bearer/Query Token** (`MCP_AUTH_TOKEN`) untuk membatasi akses ke server MCP.
 
@@ -56,7 +57,12 @@ Dengan menghubungkan **Gemini AI Pro (Web)** ke **Repliz** melalui server MCP in
    bunx wrangler secret put REPLIZ_ACCESS_KEY
    bunx wrangler secret put REPLIZ_SECRET_KEY
    ```
-   *(Opsional)* Jika ingin melindungi URL `/mcp` dengan token:
+   *(Opsional)* Jika menggunakan **ImageKit** untuk media (gambar/video MP4) tanpa Repliz Storage add-on:
+   ```bash
+   bunx wrangler secret put IMAGEKIT_PRIVATE_KEY
+   bunx wrangler secret put IMAGEKIT_URL_ENDPOINT
+   ```
+   *(Opsional)* Jika ingin melindungi URL MCP dengan token:
    ```bash
    bunx wrangler secret put MCP_AUTH_TOKEN
    ```
@@ -85,6 +91,10 @@ Lalu klik **Berikutnya** untuk menghubungkan.
    - Tanpa token: `https://repliz-public-mcp.<subdomain>.workers.dev`
    - Dengan `MCP_AUTH_TOKEN`: `https://repliz-public-mcp.<subdomain>.workers.dev?token=<MCP_AUTH_TOKEN>` (atau isi header `Authorization: Bearer <MCP_AUTH_TOKEN>` di **Setelan tambahan**).
 3. Klik **Berikutnya**.
+
+### Tips Media (Gambar & Video MP4) dengan ImageKit
+Jika `IMAGEKIT_PRIVATE_KEY` terpasang, server MCP otomatis mengirim `instructions` ke Gemini agar memakai `imagekit_list_files` / `imagekit_upload_media` sebelum `repliz_create_schedule`. Anda juga dapat menambahkan aturan ini di **Gemini → Settings → Saved info** (atau di **Gem**):
+> *"Untuk media (gambar atau video MP4) yang akan dijadwalkan ke Repliz, selalu cari atau upload menggunakan tool ImageKit (`imagekit_list_files` / `imagekit_upload_media`), jangan pakai Repliz Storage."*
 
 ## Regenerate Tools dari OpenAPI
 Jika Repliz merilis endpoint baru di `https://api.repliz.com/public-json`:
