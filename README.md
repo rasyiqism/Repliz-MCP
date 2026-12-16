@@ -16,7 +16,7 @@ Server MCP (Model Context Protocol) berbasis **Streamable HTTP** di **Cloudflare
 
 Dengan menghubungkan **Gemini AI Pro (Web)** ke **Repliz** melalui server MCP ini, Anda bisa menjalankan alur kerja otomasi media sosial lintas 12 platform langsung dari chat Gemini:
 
-1. **Siapkan Akun & API Key Repliz** — Pastikan akun media sosial Anda sudah terhubung di dashboard Repliz (**Setting → Public API** untuk mengambil Access Key & Secret Key).
+1. **Siapkan Akun & API Key Repliz** — Pastikan akun media sosial Anda sudah terhubung di [dashboard Repliz](https://repliz.com/referral/ud7QqU) (**Setting → Public API** untuk mengambil Access Key & Secret Key).
 2. **Deploy MCP Server ke Cloudflare Workers** — Jalankan sekali saja untuk mendapatkan URL HTTPS publik Anda sendiri.
 3. **Hubungkan ke Gemini Web** — Tempel URL Worker Anda di [Konektor Kustom Gemini](https://gemini.google.com/customize/connectors) lalu mulai memberi perintah dalam bahasa natural.
 
