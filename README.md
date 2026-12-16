@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://repliz.com/referral/ud7QqU">
-    <img src="https://repliz.com/logo.png" alt="Repliz" height="48" />
+  <a href="https://repliz.com/referral/ud7QqU" title="Repliz">
+    <img src="https://repliz.com/logo.png" alt="Repliz" height="44" valign="middle" />
   </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://workers.cloudflare.com">
-    <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" height="48" />
+  &nbsp;&nbsp;+&nbsp;&nbsp;
+  <a href="https://workers.cloudflare.com" title="Cloudflare Workers">
+    <img src="https://cdn.simpleicons.org/cloudflareworkers/F38020" alt="Cloudflare Workers" height="44" valign="middle" />
   </a>
 </p>
 
@@ -19,16 +19,15 @@ Server MCP (Model Context Protocol) berbasis **Streamable HTTP** di **Cloudflare
 - **Opsional Bearer/Query Token** (`MCP_AUTH_TOKEN`) untuk membatasi akses ke server MCP.
 
 ## Persiapan & Jalankan Lokal
-1. Belum punya akun Repliz? Daftar melalui link berikut: https://repliz.com/referral/ud7QqU
-2. Salin `.dev.vars.example` menjadi `.dev.vars` dan isi Access Key & Secret Key dari dashboard Repliz (**Setting → Public API**):
+1. Salin `.dev.vars.example` menjadi `.dev.vars` dan isi Access Key & Secret Key dari dashboard Repliz (**Setting → Public API**):
    ```bash
    cp .dev.vars.example .dev.vars
    ```
-3. Jalankan server lokal:
+2. Jalankan server lokal:
    ```bash
    bun run dev
    ```
-4. Cek health endpoint:
+3. Cek health endpoint:
    ```bash
    curl http://localhost:8787/health
    ```
